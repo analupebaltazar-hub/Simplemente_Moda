@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi Perfil - Simplemente Moda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ESTILOS ESPECÍFICOS PARA PERFIL */
+    .profile-sidebar {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+      border-radius: 15px;
+    }
+    
+    .profile-avatar {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #d66a8f, #e84393);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 2.5rem;
+    }
+    
+    .profile-nav .nav-link {
+      color: #333;
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      transition: all 0.3s;
+    }
+    
+    .profile-nav .nav-link:hover, .profile-nav .nav-link.active {
+      background-color: #d66a8f;
+      color: white;
+    }
+    
+    .profile-nav .nav-link i {
+      width: 20px;
+      text-align: center;
+      margin-right: 10px;
+    }
+    
+    .profile-card {
+      border-radius: 15px;
+      overflow: hidden;
+      border: none;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .profile-card .card-header {
+      background: white;
+      border-bottom: 2px solid #f8f9fa;
+      font-weight: 600;
+    }
+    
+    /* Footer mantiene el color azul oscuro (#2c3e50) */
+    .site-footer {
+      background: #2c3e50 !important;
+      color: white;
+      padding: 50px 0;
+      margin-top: 80px;
+    }
+    
+    .footer-links a {
+      color: #bdc3c7 !important;
+    }
+    
+    .footer-links a:hover {
+      color: white !important;
+    }
+    
+    /* Actividad reciente */
+    .activity-item {
+      border-left: 3px solid #d66a8f;
+      padding-left: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fce7f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d66a8f;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar Profesional -->
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top bg-white">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand" href="index.html">
+        <img src="imagenes/logo.png" height="40" class="me-2">
+        <span class="fw-bold fs-4 text-pink">Simplemente Moda</span>
+      </a>
+
+      <!-- Búsqueda (solo en desktop) -->
+      <div class="d-none d-lg-flex mx-4 flex-grow-1">
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Buscar productos...">
+          <button class="btn btn-pink"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+
+      <!-- Iconos -->
+      <div class="d-flex align-items-center gap-3">
+        <a href="favoritos.html" class="text-dark position-relative">
+          <i class="fas fa-heart fs-5"></i>
+          <span class="badge bg-pink rounded-circle" id="fav-count">0</span>
+        </a>
+        <a href="perfil.html" class="text-dark d-flex align-items-center">
+          <i class="fas fa-user fs-5"></i>
+          <span id="userNameNav" class="ms-1 fw-bold"></span>
+        </a>
+        <a href="#" class="text-dark position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+          <i class="fas fa-shopping-bag fs-5"></i>
+          <span class="badge bg-pink rounded-circle" id="cart-count">0</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <!-- Menú -->
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="mujeres.html">Mujeres</a></li>
+          <li class="nav-item"><a class="nav-link" href="hombres.html">Hombres</a></li>
+          <li class="nav-item"><a class="nav-link" href="nuevo.html">Nuevo</a></li>
+          <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas</a></li>
+          <li class="nav-item"><a class="nav-link active" href="perfil.html">Perfil</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Espacio para navbar fijo -->
+  <div style="height:95px;"></div>
+
+  <!-- Contenido Principal -->
+  <div class="container mt-4">
+    <!-- Mensaje si no hay usuario logueado -->
+    <div id="login-required" class="alert alert-warning d-none">
+      <div class="text-center py-5">
+        <i class="fas fa-lock fa-3x text-warning mb-3"></i>
+        <h3 class="mb-3">Debes iniciar sesión</h3>
+        <p class="mb-4">Para ver tu perfil, necesitas iniciar sesión</p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="login.html" class="btn btn-pink">Iniciar sesión</a>
+          <a href="registro.html" class="btn btn-outline-pink">Crear cuenta</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contenido para usuarios logueados -->
+    <div id="profile-content">
+      <div class="row">
+        <!-- Sidebar Perfil -->
+        <div class="col-md-3">
+          <div class="card profile-card profile-sidebar mb-4">
+            <div class="card-body text-center py-4">
+              <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <h4 id="perfilNombreSidebar" class="fw-bold mb-2">Cargando...</h4>
+              <p id="perfilCorreoSidebar" class="text-muted small mb-4">cargando...</p>
+              
+              <div class="profile-nav">
+                <a href="perfil.html" class="nav-link active">
+                  <i class="fas fa-user"></i> Mi Perfil
+                </a>
+                <a href="favoritos.html" class="nav-link">
+                  <i class="fas fa-heart"></i> Mis Favoritos
+                </a>
+                <a href="pago.html" class="nav-link">
+                  <i class="fas fa-credit-card"></i> Métodos de Pago
+                </a>
+                <a href="#" class="nav-link" onclick="mostrarAyuda('Mis Pedidos')">
+                  <i class="fas fa-shopping-bag"></i> Mis Pedidos
+                </a>
+                <a href="#" class="nav-link" onclick="mostrarAyuda('Configuración')">
+                  <i class="fas fa-cog"></i> Configuración
+                </a>
+              </div>
+              
+              <hr class="my-4">
+              <button class="btn btn-outline-danger w-100" onclick="cerrarSesion()">
+                <i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión
+              </button>
+            </div>
+          </div>
+          
+          <!-- Estadísticas -->
+          <div class="card profile-card mb-4">
+            <div class="card-body">
+              <h6 class="fw-bold mb-3"><i class="fas fa-chart-bar me-2 text-pink"></i>Mis Estadísticas</h6>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Favoritos</span>
+                <span id="stats-fav" class="fw-bold">0</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Productos vistos</span>
+                <span id="stats-vistos" class="fw-bold">12</span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span>Miembro desde</span>
+                <span id="stats-fecha" class="fw-bold">2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenido Principal Perfil -->
+        <div class="col-md-9">
+          <!-- Información Personal -->
+          <div class="card profile-card mb-4">
+            <div class="card-header">
+              <h5 class="mb-0"><i class="fas fa-user-circle me-2 text-pink"></i>Información Personal</h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Nombre completo</label>
+                  <div class="input-group">
+                    <input type="text" id="inputNombre" class="form-control" value="Cargando..." readonly>
+                    <button class="btn btn-outline-pink" onclick="editarCampo('nombre')">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Correo electrónico</label>
+                  <div class="input-group">
+                    <input type="email" id="inputCorreo" class="form-control" value="Cargando..." readonly>
+                    <button class="btn btn-outline-pink" onclick="editarCampo('correo')">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Teléfono</label>
+                  <input type="tel" id="inputTelefono" class="form-control" placeholder="Agregar teléfono">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label fw-bold">Dirección</label>
+                  <textarea id="inputDireccion" class="form-control" rows="2" placeholder="Agregar dirección"></textarea>
+                </div>
+              </div>
+              <button class="btn btn-pink" onclick="guardarPerfil()">
+                <i class="fas fa-save me-2"></i>Guardar Cambios
+              </button>
+              <div id="perfil-mensaje" class="alert d-none mt-3"></div>
+            </div>
+          </div>
+
+          <!-- Actividad Reciente -->
+          <div class="card profile-card mb-4">
+            <div class="card-header">
+              <h5 class="mb-0"><i class="fas fa-history me-2 text-pink"></i>Actividad Reciente</h5>
+            </div>
+            <div class="card-body">
+              <div id="actividad-reciente">
+                <!-- Actividad se cargará dinámicamente -->
+                <div class="activity-item">
+                  <div class="d-flex align-items-start">
+                    <div class="activity-icon me-3">
+                      <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1">Te registraste en Simplemente Moda</h6>
+                      <p class="text-muted mb-0">5 de diciembre 2025</p>
+                      <small>¡Bienvenido/a a nuestra comunidad de moda!</small>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="d-flex align-items-start">
+                    <div class="activity-icon me-3">
+                      <i class="fas fa-heart"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1">Agregaste productos a favoritos</h6>
+                      <p class="text-muted mb-0">Hoy</p>
+                      <small>Vestido floral midi - $499</small>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="activity-item">
+                  <div class="d-flex align-items-start">
+                    <div class="activity-icon me-3">
+                      <i class="fas fa-eye"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1">Viste productos interesantes</h6>
+                      <p class="text-muted mb-0">Ayer</p>
+                      <small>Blusa rosa elegante - $350</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Acciones Rápidas -->
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <a href="pago.html" class="card profile-card text-decoration-none h-100">
+                <div class="card-body text-center">
+                  <div class="mb-3">
+                    <i class="fas fa-credit-card fa-2x text-pink"></i>
+                  </div>
+                  <h6 class="fw-bold">Métodos de Pago</h6>
+                  <p class="text-muted small">Configura tu forma de pago</p>
+                </div>
+              </a>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <a href="favoritos.html" class="card profile-card text-decoration-none h-100">
+                <div class="card-body text-center">
+                  <div class="mb-3">
+                    <i class="fas fa-heart fa-2x text-pink"></i>
+                  </div>
+                  <h6 class="fw-bold">Mis Favoritos</h6>
+                  <p class="text-muted small">Ver productos guardados</p>
+                </div>
+              </a>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+              <a href="#" class="card profile-card text-decoration-none h-100" onclick="mostrarAyuda('Ayuda')">
+                <div class="card-body text-center">
+                  <div class="mb-3">
+                    <i class="fas fa-question-circle fa-2x text-pink"></i>
+                  </div>
+                  <h6 class="fw-bold">Ayuda y Soporte</h6>
+                  <p class="text-muted small">¿Necesitas ayuda?</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <img src="imagenes/logo.png" height="50" class="mb-3">
+          <p>La mejor moda a tu alcance. Calidad, estilo y los mejores precios.</p>
+        </div>
+        <div class="col-md-2">
+          <h5>Comprar</h5>
+          <div class="footer-links">
+            <a href="mujeres.html">Mujeres</a>
+            <a href="hombres.html">Hombres</a>
+            <a href="nuevo.html">Nuevo</a>
+            <a href="ofertas.html">Ofertas</a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5>Ayuda</h5>
+          <div class="footer-links">
+            <a href="#" onclick="mostrarAyuda('Cómo comprar')">Cómo comprar</a>
+            <a href="#" onclick="mostrarAyuda('Envíos')">Envíos</a>
+            <a href="#" onclick="mostrarAyuda('Devoluciones')">Devoluciones</a>
+            <a href="#" onclick="mostrarAyuda('Contacto')">Contacto</a>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <h5>Síguenos</h5>
+          <div class="footer-links">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-tiktok"></i> TikTok
+            </a>
+          </div>
+        </div>
+      </div>
+      <hr class="mt-4 mb-4">
+      <p class="text-center mb-0">© 2025 Simplemente Moda. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Carrito Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title">Tu Carrito</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cart-items">
+        <p class="text-muted">Tu carrito está vacío</p>
+      </div>
+      <div class="mt-3">
+        <h5>Total: $<span id="cart-total">0.00</span></h5>
+        <a href="pago.html" class="btn btn-pink w-100 mt-3">Finalizar Compra</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+  
+  <!-- Script específico para perfil.html -->
+  <script>
+    // ==================== FUNCIONES AUXILIARES ====================
+    
+    function mostrarAyuda(titulo) {
+      alert(`Página de ${titulo} - En construcción\nPróximamente disponible`);
+    }
+    
+    function mostrarMensaje(tipo, mensaje) {
+      const div = document.getElementById('perfil-mensaje');
+      if (!div) return;
+      
+      div.className = `alert alert-${tipo}`;
+      div.innerHTML = `
+        <i class="fas fa-${tipo === 'success' ? 'check-circle' : 'info-circle'} me-2"></i>
+        ${mensaje}
+        <button type="button" class="btn-close float-end" onclick="this.parentElement.classList.add('d-none')"></button>
+      `;
+      div.classList.remove('d-none');
+      
+      setTimeout(() => {
+        div.classList.add('d-none');
+      }, 5000);
+    }
+    
+    function editarCampo(campo) {
+      const input = document.getElementById(`input${campo.charAt(0).toUpperCase() + campo.slice(1)}`);
+      if (input) {
+        input.readOnly = false;
+        input.focus();
+        input.select();
+        mostrarMensaje('info', `Editando ${campo}. Haz clic en "Guardar Cambios" para confirmar.`);
+      }
+    }
+    
+    function guardarPerfil() {
+      const usuario = obtenerUsuarioLocal();
+      if (!usuario) {
+        mostrarMensaje('danger', 'Debes iniciar sesión para guardar cambios');
+        return;
+      }
+      
+      const telefono = document.getElementById('inputTelefono')?.value || '';
+      const direccion = document.getElementById('inputDireccion')?.value || '';
+      
+      // Guardar información adicional en localStorage
+      const infoAdicional = {
+        telefono,
+        direccion,
+        actualizado: new Date().toISOString()
+      };
+      
+      localStorage.setItem(`perfil_${usuario.id}`, JSON.stringify(infoAdicional));
+      mostrarMensaje('success', 'Cambios guardados exitosamente');
+      
+      // Deshabilitar edición de campos principales
+      document.getElementById('inputNombre').readOnly = true;
+      document.getElementById('inputCorreo').readOnly = true;
+    }
+    
+    // ==================== CARGAR PERFIL ====================
+    function cargarPerfilCompleto() {
+      const loginRequired = document.getElementById('login-required');
+      const profileContent = document.getElementById('profile-content');
+      const usuario = obtenerUsuarioLocal();
+      
+      if (!usuario) {
+        // No ha iniciado sesión
+        if (loginRequired) loginRequired.classList.remove('d-none');
+        if (profileContent) profileContent.style.display = 'none';
+        return;
+      }
+      
+      // Ha iniciado sesión
+      if (loginRequired) loginRequired.classList.add('d-none');
+      if (profileContent) profileContent.style.display = 'block';
+      
+      // Cargar información del perfil
+      const infoAdicional = JSON.parse(localStorage.getItem(`perfil_${usuario.id}`) || '{}');
+      
+      // Actualizar campos del formulario
+      const campos = [
+        { id: 'perfilNombreSidebar', value: usuario.nombre },
+        { id: 'perfilCorreoSidebar', value: usuario.correo },
+        { id: 'inputNombre', value: usuario.nombre },
+        { id: 'inputCorreo', value: usuario.correo },
+        { id: 'inputTelefono', value: infoAdicional.telefono || '' },
+        { id: 'inputDireccion', value: infoAdicional.direccion || '' }
+      ];
+      
+      campos.forEach(campo => {
+        const elemento = document.getElementById(campo.id);
+        if (elemento) {
+          if (elemento.tagName === 'INPUT' || elemento.tagName === 'TEXTAREA') {
+            elemento.value = campo.value;
+          } else {
+            elemento.textContent = campo.value;
+          }
+        }
+      });
+      
+      // Actualizar estadísticas
+      const statsFav = document.getElementById('stats-fav');
+      if (statsFav) {
+        // Obtener contador de favoritos
+        const favCount = document.getElementById('fav-count');
+        if (favCount) {
+          statsFav.textContent = favCount.textContent || '0';
+        }
+      }
+      
+      const statsFecha = document.getElementById('stats-fecha');
+      if (statsFecha) {
+        const fecha = infoAdicional.actualizado ? 
+          new Date(infoAdicional.actualizado).getFullYear() : 
+          new Date().getFullYear();
+        statsFecha.textContent = fecha;
+      }
+      
+      // Actualizar navbar
+      actualizarNavbarUsuario();
+      actualizarContadores();
+    }
+    
+    function actualizarContadores() {
+      const favCount = document.getElementById('fav-count');
+      const cartCount = document.getElementById('cart-count');
+      
+      if (favCount) {
+        const usuario = obtenerUsuarioLocal();
+        if (usuario) {
+          // Contar productos en lista de favoritos
+          const favoritosContainer = document.getElementById('listaFavoritos');
+          if (favoritosContainer) {
+            const cards = favoritosContainer.querySelectorAll('.col-md-4');
+            const count = cards.length;
+            favCount.textContent = count > 0 ? count : '0';
+            favCount.style.display = count > 0 ? 'flex' : 'none';
+          }
+        } else {
+          favCount.textContent = '0';
+          favCount.style.display = 'none';
+        }
+      }
+      
+      if (cartCount) {
+        const carrito = JSON.parse(localStorage.getItem('carrito') || '[]');
+        const count = carrito.length;
+        cartCount.textContent = count > 0 ? count : '0';
+        cartCount.style.display = count > 0 ? 'flex' : 'none';
+      }
+    }
+    
+    // ==================== INICIALIZACIÓN ====================
+    document.addEventListener('DOMContentLoaded', function() {
+      // Cargar perfil
+      cargarPerfilCompleto();
+      
+      // Actualizar contadores periódicamente
+      setInterval(actualizarContadores, 3000);
+    });
+    
+    // Sobreescribir la función cargarPerfil de app.js para esta página
+    window.cargarPerfil = cargarPerfilCompleto;
+  </script>
+</body>
+</html>

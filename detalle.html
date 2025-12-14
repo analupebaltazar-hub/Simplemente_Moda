@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del Producto - Simplemente Moda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA DETALLE */
+        .product-detail-container {
+            padding: 60px 0;
+            min-height: 70vh;
+        }
+        
+        .product-image-main {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: zoom-in;
+            height: 500px;
+            object-fit: contain;
+            background: #f8f9fa;
+        }
+        
+        .product-image-main:hover {
+            transform: scale(1.02);
+        }
+        
+        .product-thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .product-thumb {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .product-thumb:hover,
+        .product-thumb.active {
+            border-color: #d66a8f;
+            transform: scale(1.05);
+        }
+        
+        .product-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .product-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #d66a8f;
+            margin-bottom: 20px;
+        }
+        
+        .product-rating {
+            color: #ffc107;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+        
+        .selector-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #444;
+        }
+        
+        .size-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        
+        .size-btn {
+            width: 55px;
+            height: 55px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .size-btn:hover {
+            border-color: #d66a8f;
+            color: #d66a8f;
+        }
+        
+        .size-btn.active {
+            border-color: #d66a8f;
+            background-color: #d66a8f;
+            color: white;
+        }
+        
+        .color-selector {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .color-option {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .color-option.active {
+            border-color: #333;
+            transform: scale(1.1);
+        }
+        
+        .color-option.active::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 3px rgba(0,0,0,0.5);
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        
+        .quantity-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quantity-btn:hover {
+            border-color: #d66a8f;
+            color: #d66a8f;
+        }
+        
+        .quantity-display {
+            font-size: 1.3rem;
+            font-weight: 700;
+            min-width: 50px;
+            text-align: center;
+            color: #333;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .product-details {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .details-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .details-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .details-list li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .details-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d66a8f;
+            font-weight: bold;
+        }
+        
+        /* Footer mantiene el color azul oscuro (#2c3e50) */
+        .site-footer {
+            background: #2c3e50 !important;
+            color: white;
+            padding: 50px 0;
+            margin-top: 80px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7 !important;
+        }
+        
+        .footer-links a:hover {
+            color: white !important;
+        }
+        
+        .breadcrumb {
+            background: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        
+        .breadcrumb-item a {
+            color: #d66a8f;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item.active {
+            color: #666;
+        }
+        
+        /* Notificaciones */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            z-index: 9999;
+            animation: slideIn 0.3s ease-out;
+            max-width: 350px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification.success {
+            background-color: #28a745;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Productos similares */
+        .similares-container {
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR (igual que index.html) -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top bg-white">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="imagenes/logo.png" height="40" class="me-2">
+                <span class="fw-bold fs-4 text-pink">Simplemente Moda</span>
+            </a>
+
+            <!-- Búsqueda (solo en desktop) -->
+            <div class="d-none d-lg-flex mx-4 flex-grow-1">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Buscar productos...">
+                    <button class="btn btn-pink"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <!-- Iconos -->
+            <div class="d-flex align-items-center gap-3">
+                <a href="favoritos.html" class="text-dark position-relative">
+                    <i class="fas fa-heart fs-5"></i>
+                    <span class="badge bg-pink rounded-circle" id="fav-count">0</span>
+                </a>
+                <a href="perfil.html" class="text-dark d-flex align-items-center">
+                    <i class="fas fa-user fs-5"></i>
+                    <span id="userNameNav" class="ms-1 fw-bold"></span>
+                </a>
+                <a href="#" class="text-dark position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <i class="fas fa-shopping-bag fs-5"></i>
+                    <span class="badge bg-pink rounded-circle" id="cart-count">0</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <!-- Menú -->
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mujeres.html">Mujeres</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hombres.html">Hombres</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nuevo.html">Nuevo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ofertas.html">Ofertas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="favoritos.html">Favoritos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espacio para navbar fijo -->
+    <div style="height:95px;"></div>
+
+    <!-- BREADCRUMB -->
+    <div class="container mt-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="mujeres.html">Mujeres</a></li>
+                <li class="breadcrumb-item"><a href="hombres.html">Hombres</a></li>
+                <li class="breadcrumb-item active">Detalle del Producto</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- DETALLE DEL PRODUCTO -->
+    <div class="container product-detail-container">
+        <div id="detalleProducto">
+            <!-- Producto se cargará aquí con JavaScript desde app.js -->
+            <div class="text-center py-5">
+                <div class="spinner-border text-pink" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <p class="mt-3 text-muted">Cargando detalles del producto...</p>
+            </div>
+        </div>
+        
+        <!-- Productos similares -->
+        <div class="similares-container">
+            <h3 class="mb-4 text-center">Productos similares</h3>
+            <div id="similares" class="row g-4">
+                <!-- Productos similares se cargarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <img src="imagenes/logo.png" height="50" class="mb-3">
+                    <p>La mejor moda a tu alcance. Calidad, estilo y los mejores precios.</p>
+                </div>
+                <div class="col-md-2">
+                    <h5>Comprar</h5>
+                    <div class="footer-links">
+                        <a href="mujeres.html">Mujeres</a>
+                        <a href="hombres.html">Hombres</a>
+                        <a href="nuevo.html">Nuevo</a>
+                        <a href="ofertas.html">Ofertas</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Ayuda</h5>
+                    <div class="footer-links">
+                        <a href="#" onclick="mostrarAyuda('Cómo comprar')">Cómo comprar</a>
+                        <a href="#" onclick="mostrarAyuda('Envíos')">Envíos</a>
+                        <a href="#" onclick="mostrarAyuda('Devoluciones')">Devoluciones</a>
+                        <a href="#" onclick="mostrarAyuda('Contacto')">Contacto</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Síguenos</h5>
+                    <div class="footer-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <p class="text-center mb-0">© 2025 Simplemente Moda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Carrito Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Tu Carrito</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cart-items">
+                <p class="text-muted">Tu carrito está vacío</p>
+            </div>
+            <div class="mt-3">
+                <h5>Total: $<span id="cart-total">0.00</span></h5>
+                <a href="pago.html" class="btn btn-pink w-100 mt-3">Finalizar Compra</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- Script específico para detalle.html -->
+    <script>
+    // ==================== VARIABLES GLOBALES ====================
+    let cantidad = 1;
+    let tallaSeleccionada = 'M';
+    let colorSeleccionado = 'Negro';
+    let imagenSeleccionada = 0;
+    let productoActual = null;
+    let imagenesProducto = [];
+    
+    // ==================== FUNCIONES AUXILIARES ====================
+    
+    function mostrarAyuda(titulo) {
+        alert(`Página de ${titulo} - En construcción\nPróximamente disponible`);
+    }
+    
+    function mostrarNotificacion(tipo, mensaje) {
+        // Eliminar notificaciones anteriores
+        document.querySelectorAll('.notification').forEach(notif => notif.remove());
+        
+        // Crear nueva notificación
+        const notificacion = document.createElement('div');
+        notificacion.className = `notification ${tipo}`;
+        notificacion.innerHTML = `
+            <i class="fas fa-${tipo === 'success' ? 'check-circle' : 'info-circle'}"></i>
+            <div>${mensaje}</div>
+            <button class="btn-close btn-close-white ms-auto" onclick="this.parentElement.remove()"></button>
+        `;
+        
+        document.body.appendChild(notificacion);
+        
+        // Eliminar automáticamente después de 4 segundos
+        setTimeout(() => {
+            if (notificacion.parentNode) {
+                notificacion.remove();
+            }
+        }, 4000);
+    }
+    
+    // ==================== FUNCIONES DE INTERACCIÓN ====================
+    
+    function cambiarImagen(indice, urlImagen) {
+        imagenSeleccionada = indice;
+        document.getElementById('imagen-principal').src = urlImagen;
+        
+        // Actualizar miniaturas activas
+        document.querySelectorAll('.product-thumb').forEach((thumb, index) => {
+            thumb.classList.toggle('active', index === indice);
+        });
+    }
+    
+    function seleccionarTalla(talla, elemento) {
+        tallaSeleccionada = talla;
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        elemento.classList.add('active');
+    }
+    
+    function seleccionarColor(color, elemento) {
+        colorSeleccionado = color;
+        document.querySelectorAll('.color-option').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        elemento.classList.add('active');
+    }
+    
+    function cambiarCantidad(cambio) {
+        cantidad = Math.max(1, cantidad + cambio);
+        document.getElementById('cantidad-display').textContent = cantidad;
+    }
+    
+    // ==================== AGREGAR AL CARRITO ====================
+    async function agregarAlCarritoDetalle() {
+        if (!productoActual) {
+            mostrarNotificacion('error', 'No se pudo agregar el producto');
+            return;
+        }
+        
+        const usuario = obtenerUsuarioLocal();
+        if (!usuario) {
+            mostrarNotificacion('warning', 'Debes iniciar sesión para agregar al carrito');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+            return;
+        }
+        
+        let carrito = JSON.parse(localStorage.getItem('carrito') || '[]');
+        
+        // Buscar si el producto ya está en el carrito
+        const itemExistente = carrito.find(item => 
+            item.id === productoActual.id && 
+            item.talla === tallaSeleccionada && 
+            item.color === colorSeleccionado
+        );
+        
+        if (itemExistente) {
+            itemExistente.cantidad += cantidad;
+        } else {
+            carrito.push({
+                id: productoActual.id,
+                nombre: productoActual.nombre,
+                precio: productoActual.precio,
+                imagen: productoActual.imagen,
+                categoria: productoActual.categoria,
+                cantidad: cantidad,
+                talla: tallaSeleccionada,
+                color: colorSeleccionado,
+                fecha: new Date().toISOString()
+            });
+        }
+        
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        
+        // Actualizar contadores
+        await actualizarContadoresGlobales();
+        
+        mostrarNotificacion('success', 
+            `¡${productoActual.nombre} agregado al carrito!<br>
+             Talla: ${tallaSeleccionada} | Color: ${colorSeleccionado} | Cantidad: ${cantidad}`);
+        
+        // Resetear cantidad
+        cantidad = 1;
+        if (document.getElementById('cantidad-display')) {
+            document.getElementById('cantidad-display').textContent = cantidad;
+        }
+        
+        // Actualizar Offcanvas si está abierto
+        const offcanvas = document.getElementById('cartOffcanvas');
+        if (offcanvas && offcanvas.classList.contains('show')) {
+            actualizarOffcanvasCarrito();
+        }
+    }
+    
+    function actualizarOffcanvasCarrito() {
+        const carrito = JSON.parse(localStorage.getItem('carrito') || '[]');
+        const cartItems = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        
+        if (carrito.length === 0) {
+            cartItems.innerHTML = '<p class="text-muted">Tu carrito está vacío</p>';
+            cartTotal.textContent = '0.00';
+            return;
+        }
+        
+        let html = '';
+        let total = 0;
+        
+        carrito.forEach(item => {
+            const subtotal = item.precio * item.cantidad;
+            total += subtotal;
+            
+            html += `
+                <div class="d-flex align-items-center mb-3 p-2 border-bottom">
+                    <img src="${item.imagen}" alt="${item.nombre}" 
+                         style="width: 60px; height: 60px; object-fit: cover; border-radius: 5px;"
+                         onerror="this.src='https://via.placeholder.com/60x60'">
+                    <div class="ms-3 flex-grow-1">
+                        <h6 class="mb-1 small">${item.nombre}</h6>
+                        <p class="mb-1 text-muted small">Talla: ${item.talla} | Color: ${item.color}</p>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="small">
+                                <span class="text-muted">${item.cantidad} x </span>
+                                <span class="fw-bold">$${item.precio.toFixed(2)}</span>
+                            </div>
+                            <span class="fw-bold small">$${subtotal.toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        cartItems.innerHTML = html;
+        cartTotal.textContent = total.toFixed(2);
+    }
+    
+    // ==================== AGREGAR A FAVORITOS ====================
+    async function agregarAFavoritosDetalle() {
+        if (!productoActual) {
+            mostrarNotificacion('error', 'No se pudo agregar a favoritos');
+            return;
+        }
+        
+        const usuario = obtenerUsuarioLocal();
+        if (!usuario) {
+            mostrarNotificacion('warning', 'Debes iniciar sesión para agregar a favoritos');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+            return;
+        }
+        
+        // Verificar si ya es favorito
+        try {
+            const res = await fetch(`${API_URL}/api/favoritos/${usuario.id}`);
+            if (res.ok) {
+                const favoritos = await res.json();
+                const yaEsFavorito = Array.isArray(favoritos) && 
+                    favoritos.some(fav => fav.id === productoActual.id);
+                
+                if (yaEsFavorito) {
+                    mostrarNotificacion('info', 'Este producto ya está en tus favoritos');
+                    return;
+                }
+            }
+        } catch(e) {
+            console.error('Error verificando favoritos:', e);
+        }
+        
+        // Agregar a favoritos usando la función de app.js
+        await agregarFavorito(productoActual.id);
+        
+        // Actualizar botón en la página
+        const botonFavorito = document.querySelector('button[onclick*="agregarAFavoritosDetalle"]');
+        if (botonFavorito) {
+            botonFavorito.innerHTML = '<i class="fas fa-heart me-2"></i>En favoritos';
+            botonFavorito.classList.remove('btn-outline-pink');
+            botonFavorito.classList.add('btn-pink');
+        }
+    }
+    
+    // ==================== INICIALIZACIÓN ====================
+    document.addEventListener('DOMContentLoaded', function() {
+        // Esperar a que app.js cargue el detalle
+        setTimeout(async function() {
+            // Obtener el producto actual del detalle
+            const id = localStorage.getItem('productoDetalle');
+            if (!id) return;
+            
+            try {
+                const res = await fetch(`${API_URL}/api/productos/${id}`);
+                productoActual = await res.json();
+                
+                if (productoActual && productoActual.adicionales) {
+                    imagenesProducto = [productoActual.imagen, ...productoActual.adicionales];
+                } else {
+                    imagenesProducto = [productoActual.imagen];
+                }
+                
+                // Actualizar interfaz
+                actualizarInterfazDetalle();
+                
+            } catch(e) {
+                console.error('Error obteniendo producto:', e);
+            }
+            
+            // Iniciar actualización de contadores
+            iniciarActualizacionContadores();
+            
+            // Actualizar contadores cada 2 segundos
+            setInterval(actualizarContadoresGlobales, 2000);
+            
+        }, 500);
+    });
+    
+    function actualizarInterfazDetalle() {
+        // Esta función se llama después de cargar el detalle
+        // Para agregar funcionalidades adicionales
+        
+        // Configurar el carrito offcanvas
+        const offcanvas = document.getElementById('cartOffcanvas');
+        if (offcanvas) {
+            offcanvas.addEventListener('show.bs.offcanvas', function() {
+                actualizarOffcanvasCarrito();
+            });
+        }
+    }
+    
+    // ==================== EXPONER FUNCIONES GLOBALES ====================
+    window.cambiarImagen = cambiarImagen;
+    window.seleccionarTalla = seleccionarTalla;
+    window.seleccionarColor = seleccionarColor;
+    window.cambiarCantidad = cambiarCantidad;
+    window.agregarAlCarritoDetalle = agregarAlCarritoDetalle;
+    window.agregarAFavoritosDetalle = agregarAFavoritosDetalle;
+    window.mostrarAyuda = mostrarAyuda;
+    </script>
+</body>
+</html>

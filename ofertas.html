@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Especiales - Simplemente Moda</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ESTILOS ESPECÍFICOS PARA OFERTAS */
+        .page-header {
+            padding: 60px 0 40px;
+            background: linear-gradient(135deg, #fff3cd 0%, #f8d7da 100%);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .offer-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #dc3545;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .price-old {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .price-discount {
+            color: #dc3545;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .discount-percent {
+            background: #ffc107;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 5px;
+        }
+        
+        /* Footer mantiene el color azul oscuro (#2c3e50) */
+        .site-footer {
+            background: #2c3e50 !important;
+            color: white;
+            padding: 50px 0;
+            margin-top: 80px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7 !important;
+        }
+        
+        .footer-links a:hover {
+            color: white !important;
+        }
+        
+        /* Banner de oferta */
+        .offer-banner {
+            background: linear-gradient(90deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top bg-white">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand" href="index.html">
+                <img src="imagenes/logo.png" alt="Simplemente Moda" height="40">
+                <span class="fw-bold fs-4 text-pink">Simplemente Moda</span>
+            </a>
+
+            <!-- Búsqueda (solo en desktop) -->
+            <div class="d-none d-lg-flex mx-4 flex-grow-1">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Buscar ofertas...">
+                    <button class="btn btn-pink"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <!-- Iconos -->
+            <div class="d-flex align-items-center gap-3">
+                <a href="favoritos.html" class="text-dark position-relative">
+                    <i class="fas fa-heart fs-5"></i>
+                    <span class="badge bg-pink rounded-circle" id="fav-count">0</span>
+                </a>
+                <a href="perfil.html" class="text-dark d-flex align-items-center">
+                    <i class="fas fa-user fs-5"></i>
+                    <span id="userNameNav" class="ms-1 fw-bold"></span>
+                </a>
+                <a href="#" class="text-dark position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <i class="fas fa-shopping-bag fs-5"></i>
+                    <span class="badge bg-pink rounded-circle" id="cart-count">0</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <!-- Menú -->
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mujeres.html">Mujeres</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hombres.html">Hombres</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nuevo.html">Nuevo</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="ofertas.html">Ofertas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="favoritos.html">Favoritos</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espacio para navbar fijo -->
+    <div style="height:95px;"></div>
+
+    <!-- HEADER -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-pink fw-bold">Ofertas Especiales</h1>
+            <p class="lead">Hasta 70% de descuento en productos seleccionados</p>
+            <div class="mt-3">
+                <span class="badge bg-danger me-2">🔥 Hot Sale</span>
+                <span class="badge bg-warning text-dark me-2">📦 Envío gratis</span>
+                <span class="badge bg-success">⏰ Oferta limitada</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER DE OFERTA -->
+    <div class="container mb-4">
+        <div class="offer-banner">
+            <h4 class="mb-2"><i class="fas fa-bolt me-2"></i>OFERTA RELÁMPAGO</h4>
+            <p class="mb-0">Solo hoy: 50% de descuento en productos seleccionados. ¡Termina a medianoche!</p>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container mb-5">
+        <!-- Filtros rápidos -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-outline-pink active" onclick="filtrarOfertas('todas')">Todas las ofertas</button>
+                    <button class="btn btn-outline-secondary" onclick="filtrarOfertas('50')">50% o más</button>
+                    <button class="btn btn-outline-secondary" onclick="filtrarOfertas('30')">30% - 49%</button>
+                    <button class="btn btn-outline-secondary" onclick="filtrarOfertas('envio')">Envío gratis</button>
+                    <button class="btn btn-outline-secondary" onclick="filtrarOfertas('mujer')">Mujeres</button>
+                    <button class="btn btn-outline-secondary" onclick="filtrarOfertas('hombre')">Hombres</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contador -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0">Productos en oferta</h4>
+            <div>
+                <span class="text-muted me-3" id="contador-ofertas">0 productos</span>
+                <select class="form-select form-select-sm d-inline-block w-auto" id="ordenar-ofertas">
+                    <option value="descuento">Mayor descuento</option>
+                    <option value="precio">Menor precio</option>
+                    <option value="nuevo">Más reciente</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Contenedor de ofertas -->
+        <div id="listaOfertas" class="row g-4">
+            <!-- Las ofertas se cargarán aquí -->
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-pink" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+                <p class="mt-3 text-muted">Buscando las mejores ofertas para ti...</p>
+            </div>
+        </div>
+        
+        <!-- Sin ofertas -->
+        <div id="sin-ofertas" class="text-center py-5 d-none">
+            <i class="fas fa-tag fa-4x text-muted mb-4"></i>
+            <h4 class="text-muted mb-3">No hay ofertas disponibles</h4>
+            <p class="text-muted mb-4">Vuelve más tarde para encontrar increíbles descuentos.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="nuevo.html" class="btn btn-pink">Ver nuevos productos</a>
+                <a href="index.html" class="btn btn-outline-secondary">Volver al inicio</a>
+            </div>
+        </div>
+        
+        <!-- Banner inferior -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-info-circle fa-2x me-3"></i>
+                        <div>
+                            <h5 class="alert-heading mb-1">¿Cómo funcionan las ofertas?</h5>
+                            <p class="mb-0">Las ofertas son por tiempo limitado. Los precios promocionales aplican solo mientras dure el stock disponible.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <img src="imagenes/logo.png" height="50" class="mb-3">
+                    <p>La mejor moda a tu alcance. Calidad, estilo y los mejores precios.</p>
+                </div>
+                <div class="col-md-2">
+                    <h5>Comprar</h5>
+                    <div class="footer-links">
+                        <a href="mujeres.html">Mujeres</a>
+                        <a href="hombres.html">Hombres</a>
+                        <a href="nuevo.html">Nuevo</a>
+                        <a href="ofertas.html" class="fw-bold">Ofertas</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Ayuda</h5>
+                    <div class="footer-links">
+                        <a href="#" onclick="mostrarAyuda('Cómo comprar')">Cómo comprar</a>
+                        <a href="#" onclick="mostrarAyuda('Envíos')">Envíos</a>
+                        <a href="#" onclick="mostrarAyuda('Devoluciones')">Devoluciones</a>
+                        <a href="#" onclick="mostrarAyuda('Contacto')">Contacto</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h5>Síguenos</h5>
+                    <div class="footer-links">
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-facebook"></i> Facebook
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4">
+            <p class="text-center mb-0">© 2025 Simplemente Moda. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Carrito Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Tu Carrito</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cart-items">
+                <p class="text-muted">Tu carrito está vacío</p>
+            </div>
+            <div class="mt-3">
+                <h5>Total: $<span id="cart-total">0.00</span></h5>
+                <a href="pago.html" class="btn btn-pink w-100 mt-3">Finalizar Compra</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+    
+    <!-- Script para manejar ofertas -->
+    <script>
+    // ==================== FUNCIONES AUXILIARES ====================
+    
+    function mostrarAyuda(titulo) {
+        alert(`Página de ${titulo} - En construcción\nPróximamente disponible`);
+    }
+    
+    // ==================== CARGAR OFERTAS ====================
+    async function cargarOfertas() {
+        const listaDiv = document.getElementById('listaOfertas');
+        const sinOfertasDiv = document.getElementById('sin-ofertas');
+        const contadorSpan = document.getElementById('contador-ofertas');
+        
+        if (!listaDiv) return;
+        
+        try {
+            // Obtener todos los productos
+            const respuesta = await fetch('http://localhost:3001/api/productos');
+            const todosProductos = await respuesta.json();
+            
+            // Simular ofertas (en un sistema real, los productos tendrían campo de descuento)
+            const productosConOferta = todosProductos
+                .map(producto => {
+                    // Asignar descuentos aleatorios para demostración
+                    const descuentos = [0, 10, 15, 20, 25, 30, 40, 50, 60];
+                    const descuento = descuentos[Math.floor(Math.random() * descuentos.length)];
+                    
+                    return {
+                        ...producto,
+                        descuento: descuento,
+                        precio_original: producto.precio,
+                        precio_final: descuento > 0 
+                            ? producto.precio * (1 - descuento/100)
+                            : producto.precio
+                    };
+                })
+                .filter(producto => producto.descuento > 0) // Solo productos con descuento
+                .slice(0, 12); // Limitar a 12 productos
+            
+            if (productosConOferta.length === 0) {
+                listaDiv.innerHTML = '';
+                if (sinOfertasDiv) sinOfertasDiv.classList.remove('d-none');
+                if (contadorSpan) contadorSpan.textContent = '0 productos';
+                return;
+            }
+            
+            // Mostrar ofertas
+            let html = '';
+            productosConOferta.forEach(producto => {
+                const btnClass = producto.categoria === "hombre" ? "btn-gray" : "btn-pink";
+                const btnOutline = producto.categoria === "hombre" ? "btn-outline-gray" : "btn-outline-pink";
+                
+                html += `
+                    <div class="col-md-4 col-sm-6">
+                        <div class="card product-card-pro h-100 position-relative">
+                            <div class="offer-badge">-${producto.descuento}%</div>
+                            <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}" 
+                                 style="height: 250px; object-fit: contain; padding: 15px;">
+                            <div class="card-body">
+                                <h6 class="card-title">${producto.nombre}</h6>
+                                <div class="mb-2">
+                                    <span class="price-old">$${producto.precio_original.toFixed(2)}</span>
+                                    <span class="price-discount">$${producto.precio_final.toFixed(2)}</span>
+                                    <span class="discount-percent">-${producto.descuento}%</span>
+                                </div>
+                                <button class="${btnOutline} w-100 mb-2" onclick="agregarFavorito(${producto.id})">
+                                    <i class="far fa-heart me-1"></i> Favoritos
+                                </button>
+                                <button class="${btnClass} w-100" onclick="verDetalleFetch(${producto.id})">
+                                    Ver Detalles
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            listaDiv.innerHTML = html;
+            if (sinOfertasDiv) sinOfertasDiv.classList.add('d-none');
+            if (contadorSpan) contadorSpan.textContent = `${productosConOfertas.length} productos`;
+            
+        } catch (error) {
+            console.error('Error cargando ofertas:', error);
+            listaDiv.innerHTML = `
+                <div class="col-12 text-center py-5">
+                    <i class="fas fa-exclamation-triangle text-warning fa-3x mb-3"></i>
+                    <h4 class="text-muted mb-3">Error al cargar ofertas</h4>
+                    <p class="text-muted mb-4">No se pudieron cargar las ofertas. Intenta recargar la página.</p>
+                    <button onclick="location.reload()" class="btn btn-pink">Recargar página</button>
+                </div>
+            `;
+        }
+    }
+    
+    // ==================== FILTRAR OFERTAS ====================
+    function filtrarOfertas(tipo) {
+        // Actualizar botones activos
+        document.querySelectorAll('.btn-outline-pink, .btn-outline-secondary').forEach(btn => {
+            btn.classList.remove('active');
+            btn.classList.add('btn-outline-secondary');
+        });
+        
+        const botonActual = event?.target;
+        if (botonActual) {
+            botonActual.classList.remove('btn-outline-secondary');
+            botonActual.classList.add('btn-outline-pink', 'active');
+        }
+        
+        // Mostrar mensaje del filtro aplicado
+        const mensajes = {
+            'todas': 'Mostrando todas las ofertas',
+            '50': 'Filtrando: 50% de descuento o más',
+            '30': 'Filtrando: 30% - 49% de descuento',
+            'envio': 'Filtrando: Envío gratis',
+            'mujer': 'Filtrando: Mujeres',
+            'hombre': 'Filtrando: Hombres'
+        };
+        
+        alert(mensajes[tipo] || 'Filtro aplicado');
+        
+        // Recargar ofertas (simulación)
+        cargarOfertas();
+    }
+    
+    // ==================== ACTUALIZAR INTERFAZ ====================
+    function actualizarInterfaz() {
+        // Actualizar navbar
+        actualizarNavbarUsuario();
+        
+        // Actualizar contadores
+        actualizarContadores();
+    }
+    
+    // Función para actualizar contadores
+    function actualizarContadores() {
+        const favCount = document.getElementById('fav-count');
+        const cartCount = document.getElementById('cart-count');
+        
+        if (favCount) {
+            const usuario = obtenerUsuarioLocal();
+            if (usuario) {
+                // Contar productos en lista de favoritos
+                const favoritosContainer = document.getElementById('listaFavoritos');
+                if (favoritosContainer) {
+                    const cards = favoritosContainer.querySelectorAll('.col-md-4');
+                    const count = cards.length;
+                    favCount.textContent = count > 0 ? count : '0';
+                    favCount.style.display = count > 0 ? 'flex' : 'none';
+                }
+            } else {
+                favCount.textContent = '0';
+                favCount.style.display = 'none';
+            }
+        }
+        
+        if (cartCount) {
+            const carrito = JSON.parse(localStorage.getItem('carrito') || '[]');
+            const count = carrito.length;
+            cartCount.textContent = count > 0 ? count : '0';
+            cartCount.style.display = count > 0 ? 'flex' : 'none';
+        }
+    }
+    
+    // ==================== INICIALIZACIÓN ====================
+    document.addEventListener('DOMContentLoaded', function() {
+        // Cargar ofertas
+        cargarOfertas();
+        
+        // Actualizar interfaz
+        actualizarInterfaz();
+        
+        // Actualizar contadores periódicamente
+        setInterval(actualizarContadores, 3000);
+        
+        // Configurar ordenamiento
+        const ordenSelect = document.getElementById('ordenar-ofertas');
+        if (ordenSelect) {
+            ordenSelect.addEventListener('change', function() {
+                alert(`Ordenando por: ${this.options[this.selectedIndex].text}`);
+                cargarOfertas();
+            });
+        }
+    });
+    </script>
+</body>
+</html>

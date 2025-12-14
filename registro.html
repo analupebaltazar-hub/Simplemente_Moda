@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro - Simplemente Moda</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .toggle-pass { cursor:pointer; position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+    .pass-wrapper { position:relative; }
+  </style>
+</head>
+<body class="theme-woman">
+<nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top bg-white">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.html">
+            <img src="imagenes/logo.png" height="40" class="me-2">
+            <span class="fw-bold fs-4 text-pink">Simplemente Moda</span>
+        </a>
+
+        <!-- Búsqueda (solo en desktop) -->
+        <div class="d-none d-lg-flex mx-4 flex-grow-1">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Buscar productos...">
+                <button class="btn btn-pink"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <!-- Iconos -->
+        <div class="d-flex align-items-center gap-3">
+            <a href="favoritos.html" class="text-dark position-relative">
+                <i class="fas fa-heart fs-5"></i>
+                <span class="badge bg-pink rounded-circle" id="fav-count">0</span>
+            </a>
+            <a href="perfil.html" class="text-dark">
+                <i class="fas fa-user fs-5"></i>
+            </a>
+            <a href="#" class="text-dark position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                <i class="fas fa-shopping-bag fs-5"></i>
+                <span class="badge bg-pink rounded-circle" id="cart-count">0</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <!-- Menú -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="mujeres.html">Mujeres</a></li>
+                <li class="nav-item"><a class="nav-link" href="hombres.html">Hombres</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Nuevo</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Ofertas</a></li>
+                <li class="nav-item"><a class="nav-link" href="favoritos.html">Favoritos</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div style="height:95px;"></div>
+
+<div class="container mt-4" style="max-width:450px;">
+  <h2 class="fw-bold text-center mb-4" style="color:#d66a8f;">Crear cuenta</h2>
+  <div id="alertReg" class="alert d-none"></div>
+
+  <label class="fw-bold">Nombre</label>
+  <input type="text" id="regNombre" class="form-control mb-1">
+  <div id="errorNombre" class="text-danger small mb-3 d-none"></div>
+
+  <label class="fw-bold">Correo electrónico</label>
+  <input type="text" id="regCorreo" class="form-control mb-1">
+  <div id="errorCorreo" class="text-danger small mb-3 d-none"></div>
+
+  <label class="fw-bold">Contraseña</label>
+  <div class="pass-wrapper mb-1">
+    <input type="password" id="regPass" class="form-control">
+    <span class="toggle-pass" onclick="togglePass('regPass')">👁</span>
+  </div>
+  <div id="reglasPass" class="small mt-2">
+    <p id="r-mayus" class="rule">• Una mayúscula</p>
+    <p id="r-minus" class="rule">• Una minúscula</p>
+    <p id="r-num" class="rule">• Un número</p>
+    <p id="r-simb" class="rule">• Un símbolo</p>
+    <p id="r-largo" class="rule">• Mínimo 6 caracteres</p>
+  </div>
+  <div id="errorPass" class="text-danger small mb-3 d-none"></div>
+
+  <label class="fw-bold mt-2">Repetir contraseña</label>
+  <div class="pass-wrapper mb-1">
+    <input type="password" id="regPass2" class="form-control">
+    <span class="toggle-pass" onclick="togglePass('regPass2')">👁</span>
+  </div>
+  <div id="errorPass2" class="text-danger small mb-3 d-none"></div>
+
+  <button onclick="registrarUsuario()" class="btn btn-pink w-100 mt-3">Registrarme</button>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer mt-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4">
+        <img src="imagenes/logo.png" height="40" class="mb-3">
+        <p>La mejor moda a tu alcance. Calidad, estilo y los mejores precios.</p>
+      </div>
+      <div class="col-md-2">
+        <h5>Comprar</h5>
+        <div class="footer-links">
+          <a href="mujeres.html">Mujeres</a>
+          <a href="hombres.html">Hombres</a>
+          <a href="#">Nuevo</a>
+          <a href="#">Ofertas</a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <h5>Ayuda</h5>
+        <div class="footer-links">
+          <a href="#">Cómo comprar</a>
+          <a href="#">Envíos</a>
+          <a href="#">Devoluciones</a>
+          <a href="#">Contacto</a>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <h5>Síguenos</h5>
+        <div class="footer-links">
+          <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+          <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+          <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+        </div>
+      </div>
+    </div>
+    <hr class="mt-4">
+    <p class="text-center mb-0">© 2025 Simplemente Moda. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
